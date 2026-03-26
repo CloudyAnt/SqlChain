@@ -1,7 +1,6 @@
 plugins {
     id("java")
     alias(libs.plugins.kotlin.jvm)
-    alias(libs.plugins.ktlint)
 }
 
 group = "cn.itscloudy"
@@ -19,15 +18,12 @@ allprojects {
 subprojects {
     apply(plugin = "java")
     apply(plugin = "org.jetbrains.kotlin.jvm")
-    apply(plugin = "org.jlleitschuh.gradle.ktlint")
 
     // Versions are managed via Gradle Version Catalog (gradle/libs.versions.toml)
     var libs = rootProject.libs
     dependencies {
-        implementation(libs.kotlin.reflect)
         testCompileOnly(libs.lombok)
         testAnnotationProcessor(libs.lombok)
-        testImplementation(kotlin("test"))
     }
 
     tasks.test {
@@ -41,5 +37,17 @@ subprojects {
     }
     kotlin {
         jvmToolchain(21)
+    }
+
+    // This repository publishes library modules rather than runnable apps.
+    // When Spring Boot plugin is present, disable executable bootJar packaging
+    // so Gradle does not try to resolve a non-existent main class.
+    pluginManager.withPlugin("org.springframework.boot") {
+        tasks.named("bootJar") {
+            enabled = false
+        }
+        tasks.named("jar") {
+            enabled = true
+        }
     }
 }
