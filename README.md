@@ -9,6 +9,15 @@ It supports two main usage styles:
 
 If you like the experience of `JpaRepository` but still want to keep SQL generation explicit and chainable, SqlChain is designed for that style.
 
+## Highlights
+
+- Combines chainable SQL building with a repository programming model similar to `JpaRepository`
+- Supports both direct DSL usage through `SqlSupport` and repository-based usage through `SqlChainRepository`
+- Registers repository interfaces as Spring beans through automatic proxy generation
+- Lets you keep explicit SQL construction while still getting higher-level repository capabilities
+
+Unlike libraries that only provide a fluent SQL DSL, SqlChain also offers a repository abstraction layer. You can define a repository interface once, use common CRUD methods directly, and still drop into chained query building through `pick()` when you need more control.
+
 ## Modules
 
 - `model`: shared models, enums, exceptions, and common domain objects
