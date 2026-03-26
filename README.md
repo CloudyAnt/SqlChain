@@ -50,6 +50,13 @@ public class DemoApplication {
 
 After that, repository interfaces extending `SqlChainRepository` will be registered as Spring beans automatically.
 
+You can choose the SQL executor implementation through configuration:
+
+```yaml
+sqlchain:
+  executor: mybatis # optional: mybatis (default) / jdbc
+```
+
 ## Usage Style 1: `SqlSupport`
 
 Use `SqlSupport` when you want to build SQL directly with a fluent API.

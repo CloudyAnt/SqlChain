@@ -1,10 +1,8 @@
 package cn.itscloudy.sqlchain;
 
-import cn.itscloudy.sqlchain.mapper.MybatisCrudMapper;
-
 public class SqlChainConfig {
 
-    public static MybatisCrudMapper crudMapper;
+    public static SqlExecutor crudMapper;
     public static EntityFactory entityFactory;
 
 //    @EventListener(ApplicationReadyEvent.class)

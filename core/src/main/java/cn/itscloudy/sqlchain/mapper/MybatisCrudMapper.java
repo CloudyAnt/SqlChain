@@ -1,13 +1,14 @@
 package cn.itscloudy.sqlchain.mapper;
 
 import cn.itscloudy.sqlchain.MybatisInsertionCargo;
+import cn.itscloudy.sqlchain.SqlExecutor;
 import org.apache.ibatis.annotations.*;
 
 import java.util.List;
 import java.util.Map;
 
 @Mapper
-public interface MybatisCrudMapper {
+public interface MybatisCrudMapper extends SqlExecutor {
 
     @Select("${sql}")
     Map<String, Object> select(@Param("sql") String sql);
